@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cu6exm7b2xyff"]
+
+[ext_resource type="Script" uid="uid://c1c2k3f1dpatk" path="res://entities/buildings/building_entity.gd" id="1_c1rxf"]
+[ext_resource type="Script" uid="uid://cbotw1rdbm14c" path="res://entities/buildings/income_component.gd" id="1_wxiba"]
+[ext_resource type="Script" uid="uid://biplart061atu" path="res://components/health_component.gd" id="3_f81ho"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_h68a5"]
+size = Vector3(1.9, 2, 1.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8s5vw"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ytjpx"]
+material = SubResource("StandardMaterial3D_8s5vw")
+size = Vector3(1.9, 0.5, 1.9)
+
+[node name="BaseBuilding" type="Node3D" unique_id=2085586035]
+script = ExtResource("1_c1rxf")
+
+[node name="BuildingMesh" type="MeshInstance3D" parent="." unique_id=1309942465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_h68a5")
+
+[node name="IncomeComponent" type="Node" parent="." unique_id=160957817]
+script = ExtResource("1_wxiba")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1780582539]
+script = ExtResource("3_f81ho")
+
+[node name="RuinedMesh" type="MeshInstance3D" parent="." unique_id=1647215107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("BoxMesh_ytjpx")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dotq6xbwpyeaj"]
+
+[ext_resource type="Script" uid="uid://bit8gwmt8kuvl" path="res://ui/hud.gd" id="1_rbyyf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=217815628]
+script = ExtResource("1_rbyyf")
+
+[node name="FundsLabel" type="Label" parent="." unique_id=1979109550]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -188.0
+offset_top = 32.0
+offset_right = -49.0
+offset_bottom = 55.0
+grow_horizontal = 0
+text = "Funds: $Loading..."

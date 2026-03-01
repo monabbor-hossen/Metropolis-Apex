@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cucq3xi2rcqdq"]
+
+[ext_resource type="Script" uid="uid://bgl1ket25h3l8" path="res://systems/builder_system.gd" id="1_ilwad"]
+[ext_resource type="Script" uid="uid://6nvfkxhw8i0f" path="res://systems/camera_controller.gd" id="2_0vhbo"]
+[ext_resource type="PackedScene" uid="uid://dotq6xbwpyeaj" path="res://ui/hud.tscn" id="3_ldao0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0vhbo"]
+albedo_color = Color(0, 0.7476177, 0.349019, 0.6509804)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ldao0"]
+material = SubResource("StandardMaterial3D_0vhbo")
+size = Vector3(2, 0.1, 2)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ldao0"]
+
+[sub_resource type="Sky" id="Sky_55n5f"]
+sky_material = SubResource("ProceduralSkyMaterial_ldao0")
+
+[sub_resource type="Environment" id="Environment_wg11f"]
+background_mode = 2
+sky = SubResource("Sky_55n5f")
+
+[node name="MainLevel" type="Node3D" unique_id=470044466]
+script = ExtResource("1_ilwad")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=484689333]
+script = ExtResource("2_0vhbo")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=339257521]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 10, 10)
+
+[node name="HUD" parent="." unique_id=217815628 instance=ExtResource("3_ldao0")]
+
+[node name="BuilderCursor" type="MeshInstance3D" parent="." unique_id=98682367]
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 10, 10)
+mesh = SubResource("BoxMesh_ldao0")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1947449587]
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1347734823]
+environment = SubResource("Environment_wg11f")
